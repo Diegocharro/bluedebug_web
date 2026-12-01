@@ -36,7 +36,7 @@ export default function Contact() {
 
     setState("sending");
     try {
-      const response = await fetch("/api/contacto", {
+      const response = await fetch(site.contactEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),

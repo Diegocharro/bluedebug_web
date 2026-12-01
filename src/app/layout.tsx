@@ -48,11 +48,23 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "es_ES",
     type: "website",
+    // Generated at build time by app/og.png/route.tsx. A real .png path keeps the
+    // right Content-Type on GitHub Pages, which types files by extension.
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Bluedebug — El trabajo manual que sobra, fuera",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Bluedebug — Automatización de procesos para empresas",
     description: "El trabajo manual que sobra, fuera.",
+    images: ["/og.png"],
   },
   robots: { index: true, follow: true },
 };

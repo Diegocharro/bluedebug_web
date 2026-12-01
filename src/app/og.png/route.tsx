@@ -2,9 +2,11 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Bluedebug — El trabajo manual que sobra, fuera";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+// Social preview image, served as /og.png and referenced from the root layout
+// metadata. Rendered once at build time (required by the static export).
+export const dynamic = "force-static";
+
+const size = { width: 1200, height: 630 };
 
 // Satori necesita el TTF; se descarga una vez en build. Si falla, usa la de serie.
 async function loadDisplayFont(weight: 500 | 800) {
@@ -21,7 +23,7 @@ async function loadDisplayFont(weight: 500 | 800) {
   }
 }
 
-export default async function Image() {
+export async function GET() {
   const [regular, bold, logo] = await Promise.all([
     loadDisplayFont(500),
     loadDisplayFont(800),
