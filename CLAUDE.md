@@ -5,7 +5,9 @@
 - **Hosting: GitHub Pages** (`.github/workflows/pages.yml`, on push to `main`). The workflow builds with
   `STATIC_EXPORT=1`, which switches `next.config.ts` to `output: "export"` + `trailingSlash` + unoptimized images.
   Local check: `STATIC_EXPORT=1 npx next build` → `out/`.
-- Without `STATIC_EXPORT` the app still builds for `next start` (old Railway service, kept only until DNS moved).
+- Without `STATIC_EXPORT` the app still builds for `next start` (`npm run dev` / `npm start` locally).
+- Railway's builder (Railpack) spots `output: "export"` in `next.config.ts` as text and expects `out/`: the
+  Railway service, while it exists, needs `STATIC_EXPORT=1` or its build fails with `"/app/out": not found`.
 - **Contact form** posts to the Railway Function `contacto` (project "BlueDebug Web"), URL in
   `site.contactEndpoint`. It holds `RESEND_API_KEY` / `CONTACT_TO` / `CONTACT_FROM` and allows only the
   bluedebug.com origins (CORS). Pages can't hold secrets: never call Resend from the client.
