@@ -6,8 +6,10 @@
   `STATIC_EXPORT=1`, which switches `next.config.ts` to `output: "export"` + `trailingSlash` + unoptimized images.
   Local check: `STATIC_EXPORT=1 npx next build` → `out/`.
 - Without `STATIC_EXPORT` the app still builds for `next start` (`npm run dev` / `npm start` locally).
-- Railway's builder (Railpack) spots `output: "export"` in `next.config.ts` as text and expects `out/`: the
-  Railway service, while it exists, needs `STATIC_EXPORT=1` or its build fails with `"/app/out": not found`.
+- The old Railway web service was deleted (Dec 2026); only the `contacto` function remains there. DNS is at
+  Namecheap: four `A @` records to GitHub's IPs and `www` CNAME to `bluedebugdevelop.github.io`.
+- If GitHub does not issue the HTTPS certificate after a DNS change, remove and re-add the custom domain in
+  Settings → Pages (needs the `bluedebugdevelop` account). Waiting 4+ hours did not fix it; this did.
 - **Contact form** posts to the Railway Function `contacto` (project "BlueDebug Web"), URL in
   `site.contactEndpoint`. It holds `RESEND_API_KEY` / `CONTACT_TO` / `CONTACT_FROM` and allows only the
   bluedebug.com origins (CORS). Pages can't hold secrets: never call Resend from the client.
