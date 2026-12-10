@@ -3,6 +3,8 @@ export const site = {
   domain: "https://bluedebug.com",
   tagline: "Ingeniería de procesos y automatización",
   email: "bluedebug.contact@gmail.com",
+  // Railway Function that sends the contact form through Resend (the site is static).
+  contactEndpoint: "https://contacto-production-9c844071.up.railway.app/contacto",
   founded: "2025",
   claim:
     "Auditamos el trabajo manual que hace tu equipo, lo medimos en horas y construimos el sistema que lo sustituye.",

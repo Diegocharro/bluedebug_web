@@ -8,6 +8,9 @@ import { apps, getApp } from "@/data/apps";
 
 type Params = { params: Promise<{ slug: string }> };
 
+// Only the slugs listed in `apps` exist; required for the static export.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return apps.map((app) => ({ slug: app.slug }));
 }
