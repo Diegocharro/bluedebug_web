@@ -9,7 +9,10 @@ const OG_TITLE = "Automatización de procesos para empresas en Asturias";
 const DESCRIPTION =
   "Facturas, altas de cliente, informes y avisos que se hacen a mano, pasados a un sistema que funciona solo. Desde Gijón, sobre las herramientas que ya usas.";
 const PATH = "/automatizacion-de-procesos";
-const URL = `${site.domain}${PATH}`;
+// Trailing slash: it is the real address in the static export.
+const URL = `${site.domain}${PATH}/`;
+// The page object replaces the layout's: the image has to be repeated here.
+const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, type: "image/png" };
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -23,11 +26,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "es_ES",
     type: "website",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: OG_TITLE,
     description: DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -114,7 +119,7 @@ const jsonLd = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Inicio", item: site.domain },
+        { "@type": "ListItem", position: 1, name: "Inicio", item: `${site.domain}/` },
         { "@type": "ListItem", position: 2, name: "Automatización de procesos", item: URL },
       ],
     },
@@ -246,7 +251,7 @@ export default function AutomatizacionDeProcesos() {
                 otra. Cambiar de programa es el último recurso, no el primero.
               </p>
               <p className={`${BODY} mt-5`}>
-                <Link href="/#servicios" className={LINK} style={{ color: "var(--blue)" }}>
+                <Link href="/integracion-de-sistemas" className={LINK} style={{ color: "var(--blue)" }}>
                   Si lo que necesitas es que dos programas se hablen, mira cómo trabajamos la
                   integración entre sistemas ⟶
                 </Link>

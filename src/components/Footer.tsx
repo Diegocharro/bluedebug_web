@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site-config";
 import { apps } from "@/data/apps";
+import { serviceLinks } from "@/data/services";
 
 export default function Footer() {
   return (
     <footer style={{ borderTop: "1px solid var(--line-strong)" }}>
       <div className="mx-auto w-[min(1180px,92vw)] py-14">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
               <Image
@@ -54,15 +55,21 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/automatizacion-de-procesos"
-                  className="text-[13.5px]"
-                  style={{ color: "var(--ink-soft)" }}
-                >
-                  Automatización de procesos
-                </Link>
-              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div className="mono mb-4" style={{ color: "var(--ink-faint)" }}>
+              Servicios
+            </div>
+            <ul className="flex flex-col gap-2.5">
+              {serviceLinks.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/${s.slug}`} className="text-[13.5px]" style={{ color: "var(--ink-soft)" }}>
+                    {s.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
