@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 // Contador de visitas propio: sin cookies y sin guardar la IP. Manda la ruta, de
 // dónde llega y poco más al panel de BlueDebug, que lo agrupa por persona y día.
-const PANEL = "https://web-production-d057d.up.railway.app/h/v";
+const PANEL = "https://bluedebug-management-production.up.railway.app/api/visitas";
 const DOMINIO = "bluedebug.com";
 
 function enviar(p: string, r: string, u: string) {
